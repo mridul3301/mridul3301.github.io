@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowRight, FileText, Github, GraduationCap, Mail, MapPin, Twitter } from "lucide-react";
+import { ArrowRight, FileText, Mail, Github, Twitter, GraduationCap } from "lucide-react";
 import { profile, publications } from "@/data/site";
 import { PublicationCard } from "@/components/publication-card";
 
@@ -50,7 +50,7 @@ function Index() {
   const featured = publications.filter((p) => p.featured);
   return (
     <div className="mx-auto max-w-5xl px-6">
-      <section className="mx-auto max-w-3xl pt-12 pb-20 sm:pt-16">
+      <section className="mx-auto max-w-3xl pt-12 pb-28 sm:pt-16">
         <h1 className="font-serif text-3xl leading-[1.05] tracking-tight text-foreground sm:text-3xl">
           Hey, I'm {profile.name.split(" ")[0]}.
         </h1>
@@ -58,14 +58,11 @@ function Index() {
           className="mt-6 max-w-none text-justify text-[1.0625rem] leading-relaxed text-foreground/80 [&_a]:text-primary [&_a]:underline [&_a]:underline-offset-4 [&_a]:transition [&_a:hover]:brightness-75 dark:[&_a:hover]:brightness-125 whitespace-pre-line"
           dangerouslySetInnerHTML={{ __html: profile.introI }}
         />
-        <ul className="mt-2 grid gap-1.5 text-[1.0625rem] leading-relaxed text-foreground/80">
+        <ul className="mt-1 list-disc space-y-0.5 pl-6 text-[1.0625rem] leading-relaxed text-foreground/80 marker:text-primary">
           {profile.interestGroups.map((group) => (
-            <li key={group.title} className="flex gap-2">
-              <span className="mt-[0.55rem] size-1.5 shrink-0 rounded-full bg-primary" />
-              <span>
-                <span className="font-semibold text-foreground">{group.title}:</span>{" "}
-                {group.topics.join(", ")}.
-              </span>
+            <li key={group.title}>
+              <span className="font-semibold text-foreground">{group.title}:</span>{" "}
+              {group.topics.join(", ")}.
             </li>
           ))}
         </ul>
@@ -77,25 +74,6 @@ function Index() {
           className="mt-8 max-w-none text-justify text-[1.0625rem] leading-relaxed text-foreground/80 [&_a]:text-primary [&_a]:underline [&_a]:underline-offset-4 [&_a]:transition [&_a:hover]:brightness-75 dark:[&_a:hover]:brightness-125 whitespace-pre-line"
           dangerouslySetInnerHTML={{ __html: profile.introIII }}
         />
-
-        <div className="mt-8 rounded-2xl border border-primary/25 bg-primary/[0.04] p-5 sm:p-6">
-          <p className="text-[0.7rem] font-semibold uppercase tracking-[0.2em] text-primary">
-            {profile.phdLabel}
-          </p>
-          <p className="mt-2 text-[1.0125rem] leading-relaxed text-foreground/85">
-            {profile.phdNote}
-          </p>
-          <div className="mt-4 flex flex-wrap gap-1.5">
-            {profile.researchKeywords.map((keyword) => (
-              <span
-                key={keyword}
-                className="rounded-full border border-border/70 bg-card px-2.5 py-0.5 text-xs text-muted-foreground"
-              >
-                {keyword}
-              </span>
-            ))}
-          </div>
-        </div>
 
         <div className="mt-6 flex flex-wrap items-center gap-3">
           <Link
@@ -116,9 +94,11 @@ function Index() {
           </a>
         </div>
 
-        <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3 text-lg text-foreground/80">
+        <div className="mt-6 flex flex-wrap items-center gap-6 text-lg text-foreground/80">
           <a
             href={profile.links.email}
+            target="_blank"
+            rel="noopener noreferrer"
             className="inline-flex origin-left items-center gap-2 transition-transform hover:scale-105 hover:text-foreground"
           >
             <Mail className="size-6" /> Email
@@ -148,32 +128,15 @@ function Index() {
             <GraduationCap className="size-6" /> Google Scholar
           </a>
         </div>
-
-        <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-muted-foreground">
-          <span className="inline-flex items-center gap-2">
-            <GraduationCap className="size-4" />
-            {profile.education.degree}, {profile.education.institution} ({profile.education.year})
-          </span>
-          <span className="inline-flex items-center gap-2">
-            <MapPin className="size-4" />
-            {profile.education.location}
-          </span>
-        </div>
       </section>
 
-      <section className="mx-auto max-w-3xl border-t border-border/60 py-16">
+      <section className="border-t border-border/60 py-16 max-w-3xl mx-auto">
         <div className="flex items-end justify-between gap-4">
           <div>
             <h2 className="font-serif text-3xl text-foreground">Featured publications</h2>
-            <p className="mt-2 text-sm text-muted-foreground">
-              Selected works on world models, evaluation, and AI oversight.
-            </p>
+            <p className="mt-2 text-sm text-muted-foreground">Selected works from my research.</p>
           </div>
-          <Link
-            to="/publications"
-            className="shrink-0 text-sm text-primary hover:underline"
-            aria-label="View all publications"
-          >
+          <Link to="/publications" className="shrink-0 text-sm text-primary hover:underline">
             View all →
           </Link>
         </div>
