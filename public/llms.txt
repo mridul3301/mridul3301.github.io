@@ -1,0 +1,45 @@
+# Mridul Sharma
+
+> AI researcher and PhD applicant (Fall 2027) working on causal and probabilistic world models, POMDPs, model-based reinforcement learning, and cooperative AI.
+
+Mridul Sharma is a Research Collaborator at the Max Planck Institute for Intelligent Systems in Tübingen, working with Lancelot Da Costa and Bernhard Schölkopf. His research builds agents that learn executable world models from limited interaction and use them to reason, plan, and cooperate reliably with humans. He is preparing PhD applications for Fall 2027, with interests in causal inference, tractable probabilistic reasoning, probabilistic programming, and rigorous evaluation of generalization and discovery.
+
+## Research interests
+
+- World models and POMDPs
+- Causal inference and causal world models
+- Probabilistic reasoning and probabilistic circuits
+- Probabilistic programming and Bayesian inference
+- Model-based reinforcement learning and planning
+- Cooperative AI, multi-agent systems, and AI alignment
+- Benchmark design and evaluation of foundation models
+
+## Publications
+
+- [Learning POMDP World Models from Observations with Language-Model Priors](https://arxiv.org/abs/2605.13740) — Valentin Six, Frederik Panse, Mathis Fajeau, Lancelot Da Costa, Mridul Sharma, Alfonso Amayuelas, Tim Z. Xiao, David Hyland, Philipp Hennig, Bernhard Schölkopf. NeurIPS 2026.
+- [No Single Tokenizer Feature Reliably Predicts Downstream Language Model Performance](https://aclanthology.org/2026.findings-emnlp.96/) — Antonio Lopardo, Luis Frentzen Salim, Shikhar Srivastava, Kevin Jiang, Mridul Sharma, Catherine Arnett. EMNLP 2026 Findings.
+- [Do Multimodal Foundation Models Truly Generalize? Exposing Failure Modes Across Perception, Reasoning, and Action](https://arxiv.org/abs/2512.11315) — Pranav Guruprasad, Sudipta Chowdhury, Harsh Sikka, Mridul Sharma, Hong Lu, Sean Rivera, Hangliang Ren, Aryan Khurana, Yangyue Wang. MMFM Workshop at CVPR 2026.
+- [Confirmation Bias: A Challenge for Scalable Oversight](https://ojs.aaai.org/index.php/AAAI/article/view/41124) — Gabriel Recchia, Chatrik Singh Mangat, Jinu Nyachhyon, Mridul Sharma, Callum Canavan, Dylan Epstein-Gross, Muhammed Abdulbari. AAAI 2026 (AI Alignment Track).
+- [Global PIQA: Evaluating Physical Commonsense Reasoning Across 100+ Languages and Cultures](https://arxiv.org/abs/2510.24081) — Tyler A. Chang, Catherine Arnett, Mridul Sharma, and 334 others. NeurIPS 2026.
+- [Consolidating and Developing Benchmarking Datasets for the Nepali Natural Language Understanding Tasks](https://aclanthology.org/2025.findings-ijcnlp.119/) — Jinu Nyachhyon, Mridul Sharma, Prajwal Thapa, Bal Krishna Bal. AACL-IJCNLP 2025 Findings.
+- [Development of Pre-Trained Transformer-based Models for the Nepali Language](https://aclanthology.org/2025.chipsal-1.2/) — Prajwal Thapa, Jinu Nyachhyon, Mridul Sharma, Bal Krishna Bal. CHiPSAL Workshop at COLING 2025.
+
+## Education
+
+- B.E. in Computer Engineering, Institute of Engineering, Tribhuvan University, Kathmandu, Nepal (2023).
+
+## Links
+
+- [Personal website](https://mridul3301.github.io/)
+- [Research](https://mridul3301.github.io/research)
+- [Publications](https://mridul3301.github.io/publications)
+- [Curriculum Vitae (PDF)](https://mridul3301.github.io/Mridul_CV.pdf)
+- [Google Scholar](https://scholar.google.com/citations?hl=en&user=TSC8VqkAAAAJ&view_op=list_works&sortby=pubdate)
+- [Semantic Scholar](https://www.semanticscholar.org/author/Mridul-Sharma/2332894534)
+- [GitHub](https://github.com/mridul3301)
+- [X / Twitter](https://x.com/mriiidullll)
+
+## Contact
+
+- Email: mridulsharma3301@gmail.com
+- Current affiliation: Max Planck Institute for Intelligent Systems, Tübingen, Germany

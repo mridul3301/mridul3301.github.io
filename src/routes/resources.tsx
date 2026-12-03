@@ -1,18 +1,36 @@
 import { Outlet, createFileRoute, Link, useRouterState } from "@tanstack/react-router";
 import { ResourceBooks } from "@/data/resources";
 
+const SITE_URL = "https://mridul3301.github.io";
+
 export const Route = createFileRoute("/resources")({
-  head: () => ({
+  head: ({ matches }) => ({
     meta: [
-      { title: "Resources - Mridul Sharma" },
+      { title: "Resources — Mridul Sharma | RL, Planning & Probabilistic AI" },
       {
         name: "description",
         content:
-          "Curated resources across RL, program synthesis, VLA, and probability.",
+          "Curated, book-like notes by Mridul Sharma on reinforcement learning, PDDL planning, probabilistic reasoning, and modern AI.",
       },
-      { property: "og:title", content: "Resources - Mridul Sharma" },
-      { property: "og:description", content: "Curated resources." },
+      {
+        name: "keywords",
+        content:
+          "Mridul Sharma resources, reinforcement learning notes, PDDL planning, probabilistic AI, machine learning",
+      },
+      { property: "og:title", content: "Resources — Mridul Sharma" },
+      {
+        property: "og:description",
+        content: "Curated notes on RL, planning, and probabilistic AI.",
+      },
+      { property: "og:type", content: "website" },
+      { property: "og:url", content: `${SITE_URL}/resources` },
+      { property: "og:image", content: `${SITE_URL}/preview.png` },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
+    links:
+      matches[matches.length - 1]?.routeId === "/resources"
+        ? [{ rel: "canonical", href: `${SITE_URL}/resources` }]
+        : [],
   }),
   component: ResourcePage,
 });

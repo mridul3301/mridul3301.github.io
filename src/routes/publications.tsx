@@ -1,20 +1,37 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { Link, createFileRoute } from "@tanstack/react-router";
 import { useMemo, useState } from "react";
 import { ChevronDown } from "lucide-react";
 import { publications } from "@/data/site";
 import { PublicationCard } from "@/components/publication-card";
 
+const SITE_URL = "https://mridul3301.github.io";
+
 export const Route = createFileRoute("/publications")({
   head: () => ({
     meta: [
-      { title: "Research - Mridul Sharma" },
-      { name: "description", content: "Research publications and preprints by Mridul Sharma." },
-      { property: "og:title", content: "Research - Mridul Sharma" },
+      { title: "Publications — Mridul Sharma" },
+      {
+        name: "description",
+        content:
+          "Full list of publications by Mridul Sharma on POMDP world models, tokenization, multimodal benchmarks, scalable oversight, and multilingual NLP.",
+      },
+      {
+        name: "keywords",
+        content:
+          "Mridul Sharma publications, POMDP world models, tokenization, multimodal benchmarks, AI oversight, Nepali NLP",
+      },
+      { property: "og:title", content: "Publications — Mridul Sharma" },
       {
         property: "og:description",
-        content: "Research publications and preprints by Mridul Sharma.",
+        content:
+          "Publications on world models, tokenization, multimodal evaluation, AI oversight, and multilingual NLP.",
       },
+      { property: "og:type", content: "website" },
+      { property: "og:url", content: `${SITE_URL}/publications` },
+      { property: "og:image", content: `${SITE_URL}/preview.png` },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
+    links: [{ rel: "canonical", href: `${SITE_URL}/publications` }],
   }),
   component: PublicationsPage,
 });
@@ -46,10 +63,16 @@ function PublicationsPage() {
 
   return (
     <div className="mx-auto max-w-5xl px-6 pt-16 pb-12">
-      <header className="mb-10">
-        <h1 className="font-serif text-5xl tracking-tight text-foreground">Research</h1>
+      <header className="mb-10 max-w-3xl">
+        <h1 className="font-serif text-5xl tracking-tight text-foreground">Publications</h1>
         <p className="mt-3 text-muted-foreground">
-          {publications.length} works across journals, conferences, workshops, and preprints.
+          {publications.length} works across journals, conferences, workshops, and preprints on
+          world models, evaluation, AI oversight, and multilingual NLP. For research directions and
+          context, see{" "}
+          <Link to="/research" className="text-primary hover:underline">
+            my research overview
+          </Link>
+          .
         </p>
       </header>
 

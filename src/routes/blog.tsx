@@ -1,17 +1,36 @@
 import { Link, Outlet, createFileRoute, useRouterState } from "@tanstack/react-router";
 import { blogPosts } from "@/data/blog";
 
+const SITE_URL = "https://mridul3301.github.io";
+
 export const Route = createFileRoute("/blog")({
-  head: () => ({
+  head: ({ matches }) => ({
     meta: [
-      { title: "Blog - Mridul Sharma" },
+      { title: "Blog — Mridul Sharma | ML, Math & Research Notes" },
       {
         name: "description",
-        content: "Essays and notes on research, math, and ML by Mridul Sharma.",
+        content:
+          "Essays and notes by Mridul Sharma on transformers, Bayesian statistics, NLP, linear algebra, and machine learning research.",
       },
-      { property: "og:title", content: "Blog - Mridul Sharma" },
-      { property: "og:description", content: "Essays and notes on research, math, and ML." },
+      {
+        name: "keywords",
+        content:
+          "Mridul Sharma blog, machine learning notes, transformers, Bayesian statistics, NLP, linear algebra",
+      },
+      { property: "og:title", content: "Blog — Mridul Sharma" },
+      {
+        property: "og:description",
+        content: "Essays and notes on ML, math, and research.",
+      },
+      { property: "og:type", content: "website" },
+      { property: "og:url", content: `${SITE_URL}/blog` },
+      { property: "og:image", content: `${SITE_URL}/preview.png` },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
+    links:
+      matches[matches.length - 1]?.routeId === "/blog"
+        ? [{ rel: "canonical", href: `${SITE_URL}/blog` }]
+        : [],
   }),
   component: BlogPage,
 });

@@ -1,20 +1,37 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { useMemo, useState } from "react";
-import { ChevronDown } from "lucide-react";
-import { publications } from "@/data/site";
+import { ArrowRight, ChevronDown, FileText } from "lucide-react";
+import { profile, publications } from "@/data/site";
 import { PublicationCard } from "@/components/publication-card";
+
+const SITE_URL = "https://mridul3301.github.io";
 
 export const Route = createFileRoute("/research")({
   head: () => ({
     meta: [
-      { title: "Research - Mridul Sharma" },
-      { name: "description", content: "Research publications and preprints by Mridul Sharma." },
-      { property: "og:title", content: "Research - Mridul Sharma" },
+      { title: "Research — Mridul Sharma | World Models, Causality & Probabilistic AI" },
+      {
+        name: "description",
+        content:
+          "Research by Mridul Sharma on POMDP world models, causal and probabilistic reasoning, model-based RL, multimodal evaluation, and AI oversight. Publications at NeurIPS, EMNLP, AAAI, and more.",
+      },
+      {
+        name: "keywords",
+        content:
+          "Mridul Sharma research, POMDP world models, causal inference, probabilistic reasoning, model-based reinforcement learning, AI evaluation, AI alignment",
+      },
+      { property: "og:title", content: "Research — Mridul Sharma" },
       {
         property: "og:description",
-        content: "Research publications and preprints by Mridul Sharma.",
+        content:
+          "World models, causal and probabilistic reasoning, model-based RL, and AI oversight.",
       },
+      { property: "og:type", content: "website" },
+      { property: "og:url", content: `${SITE_URL}/research` },
+      { property: "og:image", content: `${SITE_URL}/preview.png` },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
+    links: [{ rel: "canonical", href: `${SITE_URL}/research` }],
   }),
   component: PublicationsPage,
 });
@@ -46,9 +63,44 @@ function PublicationsPage() {
 
   return (
     <div className="mx-auto max-w-5xl px-6 pt-16 pb-12">
-      <header className="mb-10">
+      <header className="mb-8 max-w-3xl">
         <h1 className="font-serif text-5xl tracking-tight text-foreground">Research</h1>
-        <p className="mt-3 text-muted-foreground">
+        <p className="mt-4 text-[1.0625rem] leading-relaxed text-foreground/80">
+          I study how agents can learn <b>causal and probabilistic world models</b> from limited
+          interaction, and how those models can support reliable planning, generalization, and
+          cooperation. My current work induces executable <b>POMDP</b> models with language-model
+          priors, designs benchmarks for open-ended learning, and evaluates the limits of multimodal
+          foundation models.
+        </p>
+        <div className="mt-5 flex flex-wrap gap-1.5">
+          {profile.researchKeywords.map((keyword) => (
+            <span
+              key={keyword}
+              className="rounded-full border border-border/70 bg-card px-2.5 py-0.5 text-xs text-muted-foreground"
+            >
+              {keyword}
+            </span>
+          ))}
+        </div>
+        <div className="mt-6 flex flex-wrap gap-3">
+          <Link
+            to="/publications"
+            className="group inline-flex items-center gap-2 rounded-full bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-opacity hover:opacity-90"
+          >
+            Full publication list
+            <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" />
+          </Link>
+          <a
+            href={profile.links.cv}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 rounded-full border border-foreground/25 bg-card px-4 py-2 text-sm font-medium text-foreground transition-colors hover:bg-accent dark:border-foreground/35"
+          >
+            <FileText className="size-4" />
+            CV
+          </a>
+        </div>
+        <p className="mt-6 text-sm text-muted-foreground">
           {publications.length} works across journals, conferences, workshops, and preprints.
         </p>
       </header>

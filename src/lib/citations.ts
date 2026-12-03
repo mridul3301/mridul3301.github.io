@@ -6,6 +6,12 @@ export interface BibEntry {
   fields: Record<string, string>;
 }
 
+interface RawBibEntry {
+  entryType?: string;
+  citationKey?: string;
+  entryTags?: Record<string, unknown>;
+}
+
 export function processCitations(markdown: string): { content: string; entries: BibEntry[] } {
   const bibFence = /```bibtex\n([\s\S]*?)```/i.exec(markdown);
   const rawBib = bibFence ? bibFence[1] : "";
@@ -13,13 +19,15 @@ export function processCitations(markdown: string): { content: string; entries: 
   let entries: BibEntry[] = [];
   if (rawBib) {
     try {
-      const parsed = (bibtexParse as any).toJSON(rawBib);
-      entries = parsed.map((e: any) => ({
-        type: e.entryType,
-        key: e.citationKey,
-        fields: Object.fromEntries(Object.entries(e.entryTags || {}).map(([k, v]) => [k.toLowerCase(), String(v)])),
+      const parsed = bibtexParse.toJSON(rawBib) as RawBibEntry[];
+      entries = parsed.map((e) => ({
+        type: String(e.entryType ?? ""),
+        key: String(e.citationKey ?? ""),
+        fields: Object.fromEntries(
+          Object.entries(e.entryTags ?? {}).map(([k, v]) => [k.toLowerCase(), String(v)]),
+        ),
       }));
-    } catch (e) {
+    } catch {
       entries = [];
     }
   }
@@ -33,8 +41,11 @@ export function processCitations(markdown: string): { content: string; entries: 
   const keyOrder: string[] = [];
   const keyToIndex: Record<string, number> = {};
 
-  content = content.replace(/\[\@([^\]]+)\]/g, (_match, keysStr) => {
-    const keys = keysStr.split(/[,;\s]+/).map((k: string) => k.trim()).filter(Boolean);
+  content = content.replace(/\[@([^\]]+)\]/g, (_match, keysStr) => {
+    const keys = keysStr
+      .split(/[,;\s]+/)
+      .map((k: string) => k.trim())
+      .filter(Boolean);
     const anchors: string[] = [];
 
     for (const k of keys) {
@@ -61,19 +72,29 @@ export function processCitations(markdown: string): { content: string; entries: 
 
     function formatAuthorsAPA(aRaw: string) {
       if (!aRaw) return "";
-      const parts = aRaw.split(/\s+and\s+/i).map((s) => s.trim()).filter(Boolean);
+      const parts = aRaw
+        .split(/\s+and\s+/i)
+        .map((s) => s.trim())
+        .filter(Boolean);
       const fmt = parts.map((p) => {
         if (p.includes(",")) {
           // Format: Last, First Middle
           const [last, rest] = p.split(",").map((x) => x.trim());
-          const initials = (rest || "").split(/\s+/).filter(Boolean).map((n) => n[0] + ".").join(" ");
+          const initials = (rest || "")
+            .split(/\s+/)
+            .filter(Boolean)
+            .map((n) => n[0] + ".")
+            .join(" ");
           return `${last}, ${initials}`;
         }
         // Format: First Middle Last
         const tokens = p.split(/\s+/).filter(Boolean);
         if (tokens.length === 1) return tokens[0];
         const last = tokens[tokens.length - 1];
-        const initials = tokens.slice(0, -1).map((n) => n[0] + ".").join(" ");
+        const initials = tokens
+          .slice(0, -1)
+          .map((n) => n[0] + ".")
+          .join(" ");
         return `${last}, ${initials}`;
       });
 
@@ -85,12 +106,17 @@ export function processCitations(markdown: string): { content: string; entries: 
     const authorsFormatted = formatAuthorsAPA(authors);
 
     // Container (journal, booktitle, publisher, institution)
-    const container = entry.fields.journal ?? entry.fields.booktitle ?? entry.fields.institution ?? entry.fields.publisher ?? "";
+    const container =
+      entry.fields.journal ??
+      entry.fields.booktitle ??
+      entry.fields.institution ??
+      entry.fields.publisher ??
+      "";
     const volume = entry.fields.volume ?? "";
     const number = entry.fields.number ?? entry.fields.issue ?? "";
     const pages = entry.fields.pages ?? "";
 
-    let containerParts: string[] = [];
+    const containerParts: string[] = [];
     if (container) containerParts.push(container);
     if (volume) containerParts.push(number ? `${volume}(${number})` : `${volume}`);
     if (pages) containerParts.push(pages);
@@ -100,7 +126,8 @@ export function processCitations(markdown: string): { content: string; entries: 
     const yearStr = yearRaw ? `(${yearRaw}).` : "";
     const urlStr = url ? (url.startsWith("http") ? url : `https://doi.org/${url}`) : "";
 
-    const refLine = `${authorsFormatted} ${yearStr} ${titleStr} ${containerStr}${urlStr ? ` ${urlStr}` : ""}`.trim();
+    const refLine =
+      `${authorsFormatted} ${yearStr} ${titleStr} ${containerStr}${urlStr ? ` ${urlStr}` : ""}`.trim();
 
     refs.push(`<div id="ref-${entry.key}"><strong>[${i + 1}]</strong> ${refLine}</div>`);
   }

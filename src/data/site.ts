@@ -1,25 +1,56 @@
 export const profile = {
   name: "Mridul Sharma",
   role: "Research Collaborator · Max Planck Institute for Intelligent Systems",
-  tagline: "Exploring World Models, Program Synthesis, RL & VLA Models.",
+  tagline: "World models, causal & probabilistic reasoning, and cooperative intelligence.",
+  phdLabel: "PhD applications · Fall 2027",
+  phdNote: `I am preparing applications for PhD programs starting Fall 2027. My goal is to build agents that learn causal, probabilistic world models and use them to reason, plan, and cooperate reliably with humans. I am especially excited about causal inference, tractable probabilistic reasoning, POMDPs, and rigorous evaluation of generalization and discovery.`,
+  researchKeywords: [
+    "World Models",
+    "Causal Inference",
+    "Probabilistic Reasoning",
+    "POMDPs",
+    "Probabilistic Programming",
+    "Model-Based Reinforcement Learning",
+    "Cooperative AI",
+    "AI Alignment",
+    "Benchmark Design",
+  ],
+  education: {
+    degree: "B.E. in Computer Engineering",
+    institution: "Institute of Engineering, Tribhuvan University",
+    location: "Kathmandu, Nepal",
+    year: "2023",
+  },
   introI: `I’m interested in building intelligent, reliable agents that can learn, reason, and interact with the world in ways that resemble human intelligence. I seek to understand the foundations of general intelligence, decision-making, and collective intelligence in AI systems. I like following topics:`,
-  introII: `Currently, I am a Research Collaborator at the <a href="https://is.mpg.de/en" target="_blank"><b>Max Planck Institute for Intelligent Systems</b></a> in Tübingen, where I work with <a href="https://www.lancelotdacosta.com/home" target="_blank"><b>Lancelot Da Costa</b></a> on designing benchmarks for methods/models capable of open ended learning \& discovery. Recently, we introduced <a href="https://atomresearch.github.io/blog/pinductor" target="_blank"><b>Pinductor</b></a>, a method that induces executable <b>POMDP world models</b> from observation-action trajectories using language model priors, without hidden state supervision. For an easy-to-follow walkthrough, see our <a href="https://atomresearch.ai//blog/pinductor" target="_blank"><b>blog post</b></a> and <a href="https://mtsfj.github.io/articles/pinductor.html" target="_blank"><b>interactive explainer by Mathis</b></a>.
+  introII: `Currently, I am a Research Collaborator at the <a href="https://is.mpg.de/en" target="_blank"><b>Max Planck Institute for Intelligent Systems</b></a> in Tübingen, where I work with <a href="https://www.lancelotdacosta.com/home" target="_blank"><b>Lancelot Da Costa</b></a> on designing benchmarks for methods/models capable of open ended learning & discovery. Recently, we introduced <a href="https://atomresearch.github.io/blog/pinductor" target="_blank"><b>Pinductor</b></a>, a method that induces executable <b>POMDP world models</b> from observation-action trajectories using language model priors, without hidden state supervision. For an easy-to-follow walkthrough, see our <a href="https://atomresearch.ai//blog/pinductor" target="_blank"><b>blog post</b></a> and <a href="https://mtsfj.github.io/articles/pinductor.html" target="_blank"><b>interactive explainer by Mathis</b></a>.
     `,
 
   introIII: `Previously, I was a Research Fellow at <a href="https://www.manifoldrg.com/" target="_blank"><b>Manifold Research Group</b></a>, where I studied how well <b>Vision-Language-Action</b> and <b>generalist models</b> perform across robotic control, multi-agent coordination, and tool use. I've also worked with <a href="https://gabrielrecchia.com/" target="_blank"><b>Gabriel Recchia</b></a> at <a href="https://moduloresearch.com/" target="_blank"><b>Modulo Research</b></a> , investigating <b>confirmation bias in AI oversight</b> and <b>factual consistency in long-form generation</b>, and with <a href="https://ku.edu.np/contact-detail/bal-krishna-bal" target="_blank"> <b>Prof. Bal Krishna Bal</b></a> at <a href="http://ilprl.ku.edu.np/" target="_blank"><b>ILPRL</b></a> on Cross-lingual differences in model performance, <b>Natural Language Understanding Evaluation</b> benchmark and <b>pre-trained transformer</b> based models for Nepali language.
     `,
   interestGroups: [
     {
-      title: "Learning and World Models",
-      topics: ["Reinforcement Learning", "World Models", "Active Inference"],
+      title: "Causal & Probabilistic World Models",
+      description:
+        "Learning executable models of how the world works from limited interaction, with causal structure and calibrated uncertainty.",
+      topics: ["Causal Inference", "World Models", "POMDPs", "Active Inference"],
     },
     {
-      title: "Reasoning and Planning",
-      topics: ["Planning", "Large Language Models"],
+      title: "Tractable Probabilistic Reasoning",
+      description:
+        "Representations and inference algorithms that make probabilistic reasoning exact, efficient, and composable.",
+      topics: ["Probabilistic Circuits", "Bayesian Inference", "Probabilistic Programming"],
     },
     {
-      title: "Multi-Agent Intelligence",
-      topics: ["Multi-Agent Systems", "AI Safety"],
+      title: "Cooperative & Multi-Agent Intelligence",
+      description:
+        "Agents that model other agents, coordinate, and remain aligned with human goals and norms.",
+      topics: ["Multi-Agent Systems", "AI Alignment", "AI Safety"],
+    },
+    {
+      title: "Reasoning, Planning & Discovery",
+      description:
+        "Using language models and program structure to plan, induce models, and evaluate generalization.",
+      topics: ["Planning", "Program Synthesis", "LLM Priors", "Evaluation"],
     },
   ],
   links: {

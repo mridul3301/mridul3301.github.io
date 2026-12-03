@@ -2,18 +2,26 @@ import { Link, Outlet, createFileRoute, useRouterState } from "@tanstack/react-r
 import { ChevronLeft } from "lucide-react";
 import { getResourceBook } from "@/data/resources";
 
+const SITE_URL = "https://mridul3301.github.io";
+
 export const Route = createFileRoute("/resources/$book")({
-  head: ({ params }) => {
+  head: ({ params, matches }) => {
     const book = getResourceBook(params.book);
+    const url = `${SITE_URL}/resources/${params.book}`;
+    const isLeaf = matches[matches.length - 1]?.routeId === "/resources/$book";
     return {
       meta: book
         ? [
-            { title: `${book.title}` },
+            { title: `${book.title} — Mridul Sharma` },
             { name: "description", content: book.description || book.title },
             { property: "og:title", content: book.title },
             { property: "og:description", content: book.description || book.title },
+            { property: "og:type", content: "website" },
+            { property: "og:url", content: url },
+            { property: "og:image", content: `${SITE_URL}/preview.png` },
           ]
-        : [{ title: "Resource - Mridul Sharma" }],
+        : [{ title: "Resource — Mridul Sharma" }],
+      links: isLeaf ? [{ rel: "canonical", href: url }] : [],
     };
   },
   component: ResourceBookPage,

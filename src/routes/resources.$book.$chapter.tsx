@@ -1,5 +1,5 @@
 import { Link, createFileRoute } from "@tanstack/react-router";
-import { useState } from "react";
+import { isValidElement, useState, type ReactNode } from "react";
 import ReactMarkdown from "react-markdown";
 import rehypeKatex from "rehype-katex";
 import rehypeRaw from "rehype-raw";
@@ -7,23 +7,34 @@ import rehypeSlug from "rehype-slug";
 import remarkGfm from "remark-gfm";
 import remarkMath from "remark-math";
 import { ChevronLeft, ChevronRight, Expand, Menu, X } from "lucide-react";
-import { getResourceChapter, getResourceChapterNavigation, getResourceBook } from "@/data/resources";
+import {
+  getResourceChapter,
+  getResourceChapterNavigation,
+  getResourceBook,
+} from "@/data/resources";
 import { processCitations } from "@/lib/citations";
 import { CodeBlock } from "@/components/code-block";
 import "katex/dist/katex.min.css";
 
+const SITE_URL = "https://mridul3301.github.io";
+
 export const Route = createFileRoute("/resources/$book/$chapter")({
   head: ({ params }) => {
     const chapter = getResourceChapter(params.book, params.chapter);
+    const url = `${SITE_URL}/resources/${params.book}/${params.chapter}`;
     return {
       meta: chapter
         ? [
-            { title: `${chapter.title} — ${chapter.bookTitle} — Resource` },
+            { title: `${chapter.title} — ${chapter.bookTitle} | Mridul Sharma` },
             { name: "description", content: chapter.description || chapter.title },
             { property: "og:title", content: chapter.title },
             { property: "og:description", content: chapter.description || chapter.title },
+            { property: "og:type", content: "article" },
+            { property: "og:url", content: url },
+            { property: "og:image", content: `${SITE_URL}/preview.png` },
           ]
-        : [{ title: "Resources - Mridul Sharma" }],
+        : [{ title: "Resources — Mridul Sharma" }],
+      links: chapter ? [{ rel: "canonical", href: url }] : [],
     };
   },
   component: ResourceChapterPage,
@@ -43,7 +54,7 @@ function ResourceChapterPage() {
       <div className="space-y-4">
         <p className="text-sm text-muted-foreground">This chapter could not be found.</p>
         <Link
-              to="/resources/$book"
+          to="/resources/$book"
           params={{ book: bookSlug }}
           className="inline-flex items-center gap-2 text-sm text-primary hover:underline"
         >
@@ -69,7 +80,7 @@ function ResourceChapterPage() {
     <div className="mx-auto max-w-6xl px-6 pb-16 pt-14">
       <div className="mb-8 flex items-center justify-between gap-3">
         <Link
-              to="/resources/$book"
+          to="/resources/$book"
           params={{ book: book.slug }}
           className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground"
         >
@@ -133,7 +144,7 @@ function ResourceChapterPage() {
           {book.chapters.map((item) => (
             <Link
               key={item.slug}
-                  to="/resources/$book/$chapter"
+              to="/resources/$book/$chapter"
               params={{ book: book.slug, chapter: item.slug }}
               className="block rounded-md px-2 py-1.5 text-sm text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
               activeProps={{ className: "bg-accent text-foreground" }}
@@ -221,70 +232,84 @@ function ResourceChapterPage() {
                 remarkPlugins={[remarkGfm, remarkMath]}
                 rehypePlugins={[rehypeRaw, rehypeSlug, rehypeKatex]}
                 components={{
-              a: ({ href, children, ...props }) => {
-                if (!href || href.startsWith("javascript:")) {
-                  return <span {...props}>{children}</span>;
-                }
+                  a: ({ href, children, ...props }) => {
+                    if (!href || href.startsWith("javascript:")) {
+                      return <span {...props}>{children}</span>;
+                    }
 
-                if (href.startsWith("#")) {
-                  return (
-                    <a href={href} {...props}>
-                      {children}
-                    </a>
-                  );
-                }
+                    if (href.startsWith("#")) {
+                      return (
+                        <a href={href} {...props}>
+                          {children}
+                        </a>
+                      );
+                    }
 
-                return (
-                  <a href={href} target="_blank" rel="noreferrer" {...props}>
-                    {children}
-                  </a>
-                );
-              },
-              img: ({ src, alt, title }) => {
-                if (!src) return null;
-                const resolvedAlt = alt ?? chapter.title;
+                    return (
+                      <a href={href} target="_blank" rel="noreferrer" {...props}>
+                        {children}
+                      </a>
+                    );
+                  },
+                  img: ({ src, alt, title }) => {
+                    if (!src) return null;
+                    const resolvedAlt = alt ?? chapter.title;
 
-                return (
-                  <figure className="my-8 flex flex-col items-center">
-                    <button
-                      type="button"
-                      onClick={() => setZoomedImage({ src, alt: resolvedAlt })}
-                      className="group relative block w-full overflow-hidden rounded-2xl border border-border bg-muted text-left shadow-sm"
-                    >
-                      <img
-                        src={src}
-                        alt={resolvedAlt}
-                        loading="lazy"
-                        className="w-full object-cover transition-transform duration-500 group-hover:scale-[1.015]"
-                      />
-                      <span className="absolute bottom-3 right-3 inline-flex items-center gap-1 rounded-full bg-black/55 px-3 py-1 text-xs font-medium text-white">
-                        <Expand className="size-3.5" />
-                        Expand
-                      </span>
-                    </button>
-                    {title ? (
-                      <figcaption className="mt-3 max-w-2xl text-center text-sm leading-relaxed text-muted-foreground">
-                        {title}
-                      </figcaption>
-                    ) : null}
-                  </figure>
-                );
-              },
-              pre: ({ node, children, ...props }) => {
-                const child = Array.isArray(children) ? children[0] : children;
-                const className = child && (child as any).props && (child as any).props.className;
-                const m = typeof className === 'string' ? className.match(/language-(\w+)/) : null;
-                const language = m ? m[1].toLowerCase() : '';
+                    return (
+                      <figure className="my-8 flex flex-col items-center">
+                        <button
+                          type="button"
+                          onClick={() => setZoomedImage({ src, alt: resolvedAlt })}
+                          className="group relative block w-full overflow-hidden rounded-2xl border border-border bg-muted text-left shadow-sm"
+                        >
+                          <img
+                            src={src}
+                            alt={resolvedAlt}
+                            loading="lazy"
+                            className="w-full object-cover transition-transform duration-500 group-hover:scale-[1.015]"
+                          />
+                          <span className="absolute bottom-3 right-3 inline-flex items-center gap-1 rounded-full bg-black/55 px-3 py-1 text-xs font-medium text-white">
+                            <Expand className="size-3.5" />
+                            Expand
+                          </span>
+                        </button>
+                        {title ? (
+                          <figcaption className="mt-3 max-w-2xl text-center text-sm leading-relaxed text-muted-foreground">
+                            {title}
+                          </figcaption>
+                        ) : null}
+                      </figure>
+                    );
+                  },
+                  pre: ({ children, ...props }) => {
+                    const child = Array.isArray(children) ? children[0] : children;
+                    const childProps = isValidElement<{
+                      className?: string;
+                      children?: ReactNode;
+                    }>(child)
+                      ? child.props
+                      : undefined;
+                    const className = childProps?.className;
+                    const m =
+                      typeof className === "string" ? className.match(/language-(\w+)/) : null;
+                    const language = m ? m[1].toLowerCase() : "";
 
-                if (language === 'pddl' || language === 'terminal') {
-                  const codeContent = (child && (child as any).props && (child as any).props.children) || '';
-                  return <CodeBlock children={codeContent} className={`language-${language}`} inline={false} />;
-                }
+                    if (language === "pddl" || language === "terminal") {
+                      const codeContent =
+                        typeof childProps?.children === "string" ? childProps.children : "";
+                      return (
+                        <CodeBlock
+                          children={codeContent}
+                          className={`language-${language}`}
+                          inline={false}
+                        />
+                      );
+                    }
 
-                return <pre {...props}>{children}</pre>;
-              },
-            }}
-          >
+                    return <pre {...props}>{children}</pre>;
+                  },
+                }}
+              >
                 {processed}
               </ReactMarkdown>
             );
@@ -294,7 +319,7 @@ function ResourceChapterPage() {
         <div className="mt-12 grid gap-3 border-t border-border/60 pt-8 sm:grid-cols-2">
           {navigation.previous ? (
             <Link
-                  to="/resources/$book/$chapter"
+              to="/resources/$book/$chapter"
               params={{ book: book.slug, chapter: navigation.previous.slug }}
               className="rounded-2xl border border-border bg-card p-5 transition-colors hover:border-primary/35 hover:bg-accent/30"
             >
@@ -312,7 +337,7 @@ function ResourceChapterPage() {
 
           {navigation.next ? (
             <Link
-                  to="/resources/$book/$chapter"
+              to="/resources/$book/$chapter"
               params={{ book: book.slug, chapter: navigation.next.slug }}
               className="rounded-2xl border border-border bg-card p-5 text-right transition-colors hover:border-primary/35 hover:bg-accent/30"
             >

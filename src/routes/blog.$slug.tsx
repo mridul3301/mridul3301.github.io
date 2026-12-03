@@ -1,5 +1,5 @@
 import { Link, createFileRoute } from "@tanstack/react-router";
-import { useState } from "react";
+import { isValidElement, useState, type ReactNode } from "react";
 import ReactMarkdown from "react-markdown";
 import rehypeKatex from "rehype-katex";
 import rehypeRaw from "rehype-raw";
@@ -12,21 +12,37 @@ import { processCitations } from "@/lib/citations";
 import { CodeBlock } from "@/components/code-block";
 import "katex/dist/katex.min.css";
 
+const SITE_URL = "https://mridul3301.github.io";
+
 export const Route = createFileRoute("/blog/$slug")({
   head: ({ params }) => {
     const post = getBlogPost(params.slug);
+    const url = `${SITE_URL}/blog/${params.slug}`;
+    const publishedTime =
+      post && !Number.isNaN(Date.parse(post.date)) ? new Date(post.date).toISOString() : undefined;
     return {
       meta: post
         ? [
-            { title: `${post.title} - Mridul Sharma` },
+            { title: `${post.title} — Mridul Sharma` },
             { name: "description", content: post.excerpt || post.title },
+            { name: "keywords", content: post.tags.join(", ") },
             { property: "og:title", content: post.title },
             { property: "og:description", content: post.excerpt || post.title },
+            { property: "og:type", content: "article" },
+            { property: "og:url", content: url },
+            ...(post.cover ? [{ property: "og:image", content: post.cover }] : []),
+            { property: "article:author", content: "Mridul Sharma" },
+            ...(publishedTime
+              ? [{ property: "article:published_time", content: publishedTime }]
+              : []),
+            { name: "twitter:card", content: "summary_large_image" },
+            ...(post.cover ? [{ name: "twitter:image", content: post.cover }] : []),
           ]
         : [
-            { title: "Blog - Mridul Sharma" },
+            { title: "Blog — Mridul Sharma" },
             { name: "description", content: "Blog post not found." },
           ],
+      links: [{ rel: "canonical", href: url }],
     };
   },
   component: BlogPostPage,
@@ -163,71 +179,85 @@ function BlogPostPage() {
                   remarkPlugins={[remarkGfm, remarkMath]}
                   rehypePlugins={[rehypeRaw, rehypeSlug, rehypeKatex]}
                   components={{
-                a: ({ href, children, ...props }) => {
-                  if (!href || href.startsWith("javascript:")) {
-                    return <span {...props}>{children}</span>;
-                  }
+                    a: ({ href, children, ...props }) => {
+                      if (!href || href.startsWith("javascript:")) {
+                        return <span {...props}>{children}</span>;
+                      }
 
-                  if (href.startsWith("#")) {
-                    return (
-                      <a href={href} {...props}>
-                        {children}
-                      </a>
-                    );
-                  }
+                      if (href.startsWith("#")) {
+                        return (
+                          <a href={href} {...props}>
+                            {children}
+                          </a>
+                        );
+                      }
 
-                  return (
-                    <a href={href} target="_blank" rel="noreferrer" {...props}>
-                      {children}
-                    </a>
-                  );
-                },
-                img: ({ src, alt, title }) => {
-                  if (!src) return null;
-                  const resolvedAlt = alt ?? "Blog image";
+                      return (
+                        <a href={href} target="_blank" rel="noreferrer" {...props}>
+                          {children}
+                        </a>
+                      );
+                    },
+                    img: ({ src, alt, title }) => {
+                      if (!src) return null;
+                      const resolvedAlt = alt ?? "Blog image";
 
-                  return (
-                    <figure className="my-8 flex flex-col items-center">
-                      <button
-                        type="button"
-                        onClick={() => setZoomedImage({ src, alt: resolvedAlt })}
-                        className="group relative block w-full overflow-hidden rounded-2xl border border-border bg-muted text-left shadow-sm"
-                      >
-                        <img
-                          src={src}
-                          alt={resolvedAlt}
-                          loading="lazy"
-                          className="w-full object-cover transition-transform duration-500 group-hover:scale-[1.015]"
-                        />
-                        <span className="absolute bottom-3 right-3 inline-flex items-center gap-1 rounded-full bg-black/55 px-3 py-1 text-xs font-medium text-white">
-                          <Expand className="size-3.5" />
-                          Expand
-                        </span>
-                      </button>
-                      {title ? (
-                        <figcaption className="mt-3 max-w-2xl text-center text-sm leading-relaxed text-muted-foreground">
-                          {title}
-                        </figcaption>
-                      ) : null}
-                    </figure>
-                  );
-                },
-                  pre: ({ node, children, ...props }) => {
-                    // children is usually a single <code className="language-..."> element
-                    const child = Array.isArray(children) ? children[0] : children;
-                    const className = child && (child as any).props && (child as any).props.className;
-                    const m = typeof className === 'string' ? className.match(/language-(\w+)/) : null;
-                    const language = m ? m[1].toLowerCase() : '';
+                      return (
+                        <figure className="my-8 flex flex-col items-center">
+                          <button
+                            type="button"
+                            onClick={() => setZoomedImage({ src, alt: resolvedAlt })}
+                            className="group relative block w-full overflow-hidden rounded-2xl border border-border bg-muted text-left shadow-sm"
+                          >
+                            <img
+                              src={src}
+                              alt={resolvedAlt}
+                              loading="lazy"
+                              className="w-full object-cover transition-transform duration-500 group-hover:scale-[1.015]"
+                            />
+                            <span className="absolute bottom-3 right-3 inline-flex items-center gap-1 rounded-full bg-black/55 px-3 py-1 text-xs font-medium text-white">
+                              <Expand className="size-3.5" />
+                              Expand
+                            </span>
+                          </button>
+                          {title ? (
+                            <figcaption className="mt-3 max-w-2xl text-center text-sm leading-relaxed text-muted-foreground">
+                              {title}
+                            </figcaption>
+                          ) : null}
+                        </figure>
+                      );
+                    },
+                    pre: ({ children, ...props }) => {
+                      // children is usually a single <code className="language-..."> element
+                      const child = Array.isArray(children) ? children[0] : children;
+                      const childProps = isValidElement<{
+                        className?: string;
+                        children?: ReactNode;
+                      }>(child)
+                        ? child.props
+                        : undefined;
+                      const className = childProps?.className;
+                      const m =
+                        typeof className === "string" ? className.match(/language-(\w+)/) : null;
+                      const language = m ? m[1].toLowerCase() : "";
 
-                    if (language === 'pddl' || language === 'terminal') {
-                      const codeContent = (child && (child as any).props && (child as any).props.children) || '';
-                      return <CodeBlock children={codeContent} className={`language-${language}`} inline={false} />;
-                    }
+                      if (language === "pddl" || language === "terminal") {
+                        const codeContent =
+                          typeof childProps?.children === "string" ? childProps.children : "";
+                        return (
+                          <CodeBlock
+                            children={codeContent}
+                            className={`language-${language}`}
+                            inline={false}
+                          />
+                        );
+                      }
 
-                    return <pre {...props}>{children}</pre>;
-                  },
-              }}
-                  >
+                      return <pre {...props}>{children}</pre>;
+                    },
+                  }}
+                >
                   {processed}
                 </ReactMarkdown>
               );

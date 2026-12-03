@@ -1,3 +1,4 @@
+import { useEffect } from "react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import {
   Outlet,
@@ -79,6 +80,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
           "Research Collaborator at the Max Planck Institute for Intelligent Systems working on active world modeling benchmarks and POMDP world models.",
       },
       { name: "author", content: "Mridul Sharma" },
+      { name: "robots", content: "index, follow, max-image-preview:large" },
       { property: "og:title", content: "Mridul Sharma" },
       {
         property: "og:description",
@@ -88,14 +90,21 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { property: "og:type", content: "website" },
       { property: "og:url", content: "https://mridul3301.github.io/" },
       { property: "og:image", content: "https://mridul3301.github.io/preview.png" },
+      { property: "og:site_name", content: "Mridul Sharma" },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:site", content: "@mriiidullll" },
+      { name: "twitter:creator", content: "@mriiidullll" },
+      { name: "theme-color", content: "#faf9f6" },
     ],
     links: [
       {
         rel: "stylesheet",
         href: appCss,
       },
+      { rel: "icon", href: "/favicon.ico", sizes: "any" },
+      { rel: "me", href: "https://github.com/mridul3301" },
+      { rel: "me", href: "https://x.com/mriiidullll" },
+      { rel: "me", href: "https://scholar.google.com/citations?user=TSC8VqkAAAAJ" },
     ],
   }),
   component: RootComponent,
@@ -105,6 +114,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
+
+  useEffect(() => {
+    document.head.querySelectorAll("[data-static-seo]").forEach((node) => node.remove());
+  }, []);
 
   return (
     <>

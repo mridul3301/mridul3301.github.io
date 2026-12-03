@@ -15,38 +15,75 @@ const languageMap: Record<string, string> = {
 // PDDL keyword overrides for the Prism theme
 // ---------------------------------------------------------------------------
 const pddlKeywords = [
-  "define", "domain", "problem", ":requirements", ":types", ":predicates",
-  ":action", ":parameters", ":precondition", ":effect", ":functions",
-  ":constants", ":objects", ":init", ":goal", ":metric", ":constraints",
-  ":derived", ":duration", ":condition", ":durative-action",
-  "and", "or", "not", "when", "forall", "exists", "imply",
-  "assign", "increase", "decrease", "scale-up", "scale-down",
-  "at", "start", "end", "over", "all",
-  "sometime", "always", "sometime-after", "sometime-before",
-  "at-most-once", "preference", "is-violated",
-  "either", "object",
+  "define",
+  "domain",
+  "problem",
+  ":requirements",
+  ":types",
+  ":predicates",
+  ":action",
+  ":parameters",
+  ":precondition",
+  ":effect",
+  ":functions",
+  ":constants",
+  ":objects",
+  ":init",
+  ":goal",
+  ":metric",
+  ":constraints",
+  ":derived",
+  ":duration",
+  ":condition",
+  ":durative-action",
+  "and",
+  "or",
+  "not",
+  "when",
+  "forall",
+  "exists",
+  "imply",
+  "assign",
+  "increase",
+  "decrease",
+  "scale-up",
+  "scale-down",
+  "at",
+  "start",
+  "end",
+  "over",
+  "all",
+  "sometime",
+  "always",
+  "sometime-after",
+  "sometime-before",
+  "at-most-once",
+  "preference",
+  "is-violated",
+  "either",
+  "object",
 ];
 
 const pddlStyleOverrides = {
-  'keyword': {
-    color: '#c678dd',
+  keyword: {
+    color: "#c678dd",
     fontWeight: 600 as const,
   },
-  'string': {
-    color: '#98c379',
+  string: {
+    color: "#98c379",
   },
-  'comment': {
-    color: '#5c6370',
-    fontStyle: 'italic' as const,
+  comment: {
+    color: "#5c6370",
+    fontStyle: "italic" as const,
   },
-  'punctuation': {
-    color: '#abb2bf',
+  punctuation: {
+    color: "#abb2bf",
   },
-  'builtin': {
-    color: '#e5c07b',
+  builtin: {
+    color: "#e5c07b",
   },
-  'function': {
-    color: '#61afef',
+  function: {
+    color: "#61afef",
   },
 };
 
@@ -132,92 +169,101 @@ function TerminalBlock({ code, className }: { code: string; className?: string }
   const dollarRe = /^\$\s*(.*)$/m; // $ command
   const arrowRe = /^>\s*(.*)$/m; // > command (no prompt)
 
-  const fontFamily = "Menlo, Monaco, 'SFMono-Regular', 'Segoe UI Mono', 'Roboto Mono', ui-monospace, monospace";
+  const fontFamily =
+    "Menlo, Monaco, 'SFMono-Regular', 'Segoe UI Mono', 'Roboto Mono', ui-monospace, monospace";
 
   // Render tokens into rows
   const rows: React.ReactNode[] = [];
   let keyCounter = 0;
 
   const pushOutputLines = (text: string) => {
-    const lines = text.replace(/\n$/, "").split('\n');
+    const lines = text.replace(/\n$/, "").split("\n");
     for (const ln of lines) {
       if (ln.trim() === "") continue;
       rows.push(
-        <div key={keyCounter++} className="whitespace-pre-wrap break-words text-[0.95rem] leading-6" style={{ color: '#cbd5e1', fontFamily }}>
+        <div
+          key={keyCounter++}
+          className="whitespace-pre-wrap break-words text-[0.95rem] leading-6"
+          style={{ color: "#cbd5e1", fontFamily }}
+        >
           {ln}
-        </div>
+        </div>,
       );
     }
   };
 
-  const pushCommandRow = (prompt: string, cmd: string, cmdColor = '#cdd6f4') => {
+  const pushCommandRow = (prompt: string, cmd: string, cmdColor = "#cdd6f4") => {
     rows.push(
-      <div key={keyCounter++} className="whitespace-pre-wrap break-words text-[0.95rem] leading-6" style={{ fontFamily }}>
+      <div
+        key={keyCounter++}
+        className="whitespace-pre-wrap break-words text-[0.95rem] leading-6"
+        style={{ fontFamily }}
+      >
         <span className="font-medium text-green-400">{prompt}</span>
         {cmd ? <span style={{ color: cmdColor }}> {cmd}</span> : null}
-      </div>
+      </div>,
     );
   };
 
   for (let i = 0; i < tokens.length; i++) {
     const t = tokens[i];
-    if (t.type === 'name') {
+    if (t.type === "name") {
       // If next token is command, render together
       const next = tokens[i + 1];
-      if (next && next.type === 'command') {
+      if (next && next.type === "command") {
         pushCommandRow(t.text.trim(), next.text.trim());
         i += 1; // consume next
       } else {
         // name alone — treat as prompt attached to following raw line if available
         const following = tokens[i + 1];
-        if (following && following.type === 'raw') {
-          const text = following.text.replace(/\n$/, '');
-          const firstLine = text.split('\n')[0] || '';
+        if (following && following.type === "raw") {
+          const text = following.text.replace(/\n$/, "");
+          const firstLine = text.split("\n")[0] || "";
           // consume first line from following.raw
           pushCommandRow(t.text.trim(), firstLine.trim());
           // remove the first line from following.text
-          tokens[i + 1].text = text.split('\n').slice(1).join('\n');
+          tokens[i + 1].text = text.split("\n").slice(1).join("\n");
         } else {
           // lonely name — just render as prompt with empty command
-          pushCommandRow(t.text.trim(), '');
+          pushCommandRow(t.text.trim(), "");
         }
       }
       continue;
     }
 
-    if (t.type === 'command') {
-      pushCommandRow('$', t.text.trim());
+    if (t.type === "command") {
+      pushCommandRow("$", t.text.trim());
       continue;
     }
 
-    if (t.type === 'output') {
+    if (t.type === "output") {
       pushOutputLines(t.text);
       continue;
     }
 
     // raw fallback: parse by lines and reuse old heuristics
-    const raw = t.text.replace(/\n$/, '');
-    const rawLines = raw.split('\n');
+    const raw = t.text.replace(/\n$/, "");
+    const rawLines = raw.split("\n");
     for (let j = 0; j < rawLines.length; j++) {
       const ln = rawLines[j];
-      if (!ln || ln.trim() === '') continue;
+      if (!ln || ln.trim() === "") continue;
       const mFull = ln.match(fullPromptRe);
       const mDollar = ln.match(dollarRe);
       const mArrow = ln.match(arrowRe);
       if (mFull) {
         const prompt = mFull[1];
-        const cmd = mFull[2] || (rawLines[j + 1] || '');
+        const cmd = mFull[2] || rawLines[j + 1] || "";
         // if cmd was on next line, skip it
         if (!mFull[2] && rawLines[j + 1]) j += 1;
         pushCommandRow(prompt, cmd.trim());
         continue;
       }
       if (mDollar) {
-        pushCommandRow('$', mDollar[1].trim());
+        pushCommandRow("$", mDollar[1].trim());
         continue;
       }
       if (mArrow) {
-        pushCommandRow('$', mArrow[1].trim());
+        pushCommandRow("$", mArrow[1].trim());
         continue;
       }
       // otherwise output
@@ -226,11 +272,13 @@ function TerminalBlock({ code, className }: { code: string; className?: string }
   }
 
   return (
-    <div className={`group relative my-6 overflow-hidden rounded-xl border border-border/60 bg-[#0b0c0f] shadow-lg ${className ?? ""}`}>
+    <div
+      className={`group relative my-6 overflow-hidden rounded-xl border border-border/60 bg-[#0b0c0f] shadow-lg ${className ?? ""}`}
+    >
       <CopyButton code={code} />
 
       {/* traffic lights */}
-      <div className="flex items-center gap-2 px-4 py-2.5" style={{ background: 'transparent' }}>
+      <div className="flex items-center gap-2 px-4 py-2.5" style={{ background: "transparent" }}>
         <div className="flex items-center gap-1.5">
           <span className="size-3 rounded-full bg-[#ff5f57]" />
           <span className="size-3 rounded-full bg-[#febc2e]" />
@@ -273,7 +321,15 @@ function PddlBlock({ code, className }: { code: string; className?: string }) {
   );
 }
 
-function DefaultCodeBlock({ code, language, className }: { code: string; language: string; className?: string }) {
+function DefaultCodeBlock({
+  code,
+  language,
+  className,
+}: {
+  code: string;
+  language: string;
+  className?: string;
+}) {
   const prismLang = getHighlightLanguage(language);
   const canHighlight = SyntaxHighlighter.supportedLanguages.includes(prismLang) || prismLang !== "";
 
@@ -314,12 +370,11 @@ function DefaultCodeBlock({ code, language, className }: { code: string; languag
 // Main component — use as the `code` / `pre` override in ReactMarkdown
 // ---------------------------------------------------------------------------
 
-interface CodeBlockProps {
+interface CodeBlockProps extends React.HTMLAttributes<HTMLElement> {
   children: React.ReactNode;
   className?: string;
   /** If `inline` is true, render as inline <code> — no syntax highlighting. */
   inline?: boolean;
-  [key: string]: any;
 }
 
 export function CodeBlock({ children, className, inline, ...props }: CodeBlockProps) {
