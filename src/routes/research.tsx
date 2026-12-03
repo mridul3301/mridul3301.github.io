@@ -1,30 +1,28 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { useMemo, useState } from "react";
-import { ArrowRight, ChevronDown, FileText } from "lucide-react";
-import { profile, publications } from "@/data/site";
-import { PublicationCard } from "@/components/publication-card";
+import { ArrowRight, FileText } from "lucide-react";
+import { profile } from "@/data/site";
 
 const SITE_URL = "https://mridul3301.github.io";
 
 export const Route = createFileRoute("/research")({
   head: () => ({
     meta: [
-      { title: "Research — Mridul Sharma | World Models, Causality & Probabilistic AI" },
+      { title: "Research — Mridul Sharma | Research Philosophy" },
       {
         name: "description",
         content:
-          "Research by Mridul Sharma on POMDP world models, causal and probabilistic reasoning, model-based RL, multimodal evaluation, and AI oversight. Publications at NeurIPS, EMNLP, AAAI, and more.",
+          "Mridul Sharma's research philosophy: learning executable causal and probabilistic world models, tractable reasoning under uncertainty, rigorous evaluation, and cooperative AI.",
       },
       {
         name: "keywords",
         content:
-          "Mridul Sharma research, POMDP world models, causal inference, probabilistic reasoning, model-based reinforcement learning, AI evaluation, AI alignment",
+          "Mridul Sharma research philosophy, world models, causal inference, probabilistic reasoning, POMDPs, model-based reinforcement learning, AI evaluation, cooperative AI",
       },
       { property: "og:title", content: "Research — Mridul Sharma" },
       {
         property: "og:description",
         content:
-          "World models, causal and probabilistic reasoning, model-based RL, and AI oversight.",
+          "A research philosophy centred on executable world models, tractable probabilistic reasoning, rigorous evaluation, and cooperative AI.",
       },
       { property: "og:type", content: "website" },
       { property: "og:url", content: `${SITE_URL}/research` },
@@ -33,44 +31,19 @@ export const Route = createFileRoute("/research")({
     ],
     links: [{ rel: "canonical", href: `${SITE_URL}/research` }],
   }),
-  component: PublicationsPage,
+  component: ResearchPage,
 });
 
-function PublicationsPage() {
-  const [year, setYear] = useState<"all" | number>("all");
-  const [type, setType] = useState<"all" | string>("all");
-
-  const years = useMemo(
-    () => Array.from(new Set(publications.map((p) => p.year))).sort((a, b) => b - a),
-    [],
-  );
-  const types = useMemo(() => Array.from(new Set(publications.map((p) => p.type))), []);
-  const hasUnderReview = useMemo(
-    () => publications.some((p) => p.type === "Preprint" && p.underReview),
-    [],
-  );
-
-  const filtered = publications
-    .filter((p) => (year === "all" ? true : p.year === year))
-    .filter((p) =>
-      type === "all"
-        ? true
-        : type === "Under review"
-          ? p.type === "Preprint" && p.underReview
-          : p.type === type,
-    )
-    .sort((a, b) => b.year - a.year);
-
+function ResearchPage() {
   return (
     <div className="mx-auto max-w-5xl px-6 pt-16 pb-12">
-      <header className="mb-8 max-w-3xl">
+      <header className="max-w-3xl">
         <h1 className="font-serif text-5xl tracking-tight text-foreground">Research</h1>
         <p className="mt-4 text-[1.0625rem] leading-relaxed text-foreground/80">
           I study how agents can learn <b>causal and probabilistic world models</b> from limited
           interaction, and how those models can support reliable planning, generalization, and
-          cooperation. My current work induces executable <b>POMDP</b> models with language-model
-          priors, designs benchmarks for open-ended learning, and evaluates the limits of multimodal
-          foundation models.
+          cooperation. My work sits between model-based reinforcement learning, probabilistic
+          reasoning, and the evaluation of intelligent systems.
         </p>
         <div className="mt-5 flex flex-wrap gap-1.5">
           {profile.researchKeywords.map((keyword) => (
@@ -100,86 +73,81 @@ function PublicationsPage() {
             CV
           </a>
         </div>
-        <p className="mt-6 text-sm text-muted-foreground">
-          {publications.length} works across journals, conferences, workshops, and preprints.
-        </p>
       </header>
 
-      <div className="mb-8 flex flex-wrap items-center gap-6 border-y border-border/60 py-4">
-        <div className="flex items-center gap-2">
-          <span className="text-xs uppercase tracking-wider text-muted-foreground">Year</span>
-          <div className="relative">
-            <select
-              value={String(year)}
-              onChange={(e) => setYear(e.target.value === "all" ? "all" : Number(e.target.value))}
-              className="appearance-none rounded-md border border-border bg-card py-1.5 pl-3 pr-8 text-sm text-foreground transition-colors hover:bg-accent focus:outline-none focus:ring-2 focus:ring-ring"
-            >
-              <option value="all">All years</option>
-              {years.map((y) => (
-                <option key={y} value={String(y)}>
-                  {y}
-                </option>
-              ))}
-            </select>
-            <ChevronDown className="pointer-events-none absolute right-2 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
-          </div>
+      <section className="mt-12 border-t border-border/60 py-12">
+        <h2 className="font-serif text-3xl text-foreground">Research philosophy</h2>
+        <div className="mt-5 grid max-w-3xl gap-4 text-[1.0625rem] leading-relaxed text-foreground/80">
+          {profile.researchPhilosophy.map((paragraph, index) => (
+            <p key={index}>{paragraph}</p>
+          ))}
         </div>
-        <Filter
-          label="Type"
-          value={type}
-          options={[
-            { v: "all", l: "All" },
-            ...types.map((t) => ({ v: t, l: t })),
-            ...(hasUnderReview ? [{ v: "Under review", l: "Under review" }] : []),
-          ]}
-          onChange={(v) => setType(v)}
-        />
-        <span className="ml-auto text-sm text-muted-foreground">Showing {filtered.length}</span>
-      </div>
+      </section>
 
-      <div className="grid gap-5">
-        {filtered.map((p) => (
-          <PublicationCard key={p.title} pub={p} />
-        ))}
-        {filtered.length === 0 && (
-          <p className="py-12 text-center text-muted-foreground">
-            No publications match these filters.
+      <section className="border-t border-border/60 py-12">
+        <div className="max-w-2xl">
+          <h2 className="font-serif text-3xl text-foreground">Questions I want to pursue</h2>
+          <p className="mt-2 text-sm text-muted-foreground">
+            The directions I hope to explore during a PhD, and the communities I want to contribute
+            to.
           </p>
-        )}
-      </div>
-    </div>
-  );
-}
+        </div>
+        <div className="mt-8 grid gap-4 sm:grid-cols-2">
+          {profile.interestGroups.map((group) => (
+            <div
+              key={group.title}
+              className="rounded-xl border border-border bg-card p-5 transition-colors hover:border-primary/40"
+            >
+              <h3 className="font-serif text-lg leading-snug text-foreground">{group.title}</h3>
+              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                {group.description}
+              </p>
+              <div className="mt-3 flex flex-wrap gap-1.5">
+                {group.topics.map((topic) => (
+                  <span
+                    key={topic}
+                    className="rounded-md bg-secondary px-2 py-0.5 text-xs text-secondary-foreground"
+                  >
+                    {topic}
+                  </span>
+                ))}
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
 
-function Filter({
-  label,
-  value,
-  options,
-  onChange,
-}: {
-  label: string;
-  value: string;
-  options: { v: string; l: string }[];
-  onChange: (v: string) => void;
-}) {
-  return (
-    <div className="flex items-center gap-2">
-      <span className="text-xs uppercase tracking-wider text-muted-foreground">{label}</span>
-      <div className="flex flex-wrap gap-1">
-        {options.map((o) => (
-          <button
-            key={o.v}
-            onClick={() => onChange(o.v)}
-            className={`rounded-full px-3 py-1 text-xs transition-colors ${
-              value === o.v
-                ? "bg-primary text-primary-foreground"
-                : "bg-secondary text-secondary-foreground hover:bg-accent"
-            }`}
+      <section className="border-t border-border/60 py-12">
+        <h2 className="font-serif text-3xl text-foreground">How I approach research</h2>
+        <div className="mt-8 grid gap-4 sm:grid-cols-2">
+          {profile.researchPrinciples.map((principle) => (
+            <div key={principle.title} className="rounded-xl border border-border bg-card p-5">
+              <h3 className="font-serif text-lg leading-snug text-foreground">{principle.title}</h3>
+              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                {principle.description}
+              </p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section className="border-t border-border/60 py-12">
+        <div className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-center">
+          <div>
+            <h2 className="font-serif text-3xl text-foreground">Publications</h2>
+            <p className="mt-2 max-w-xl text-sm text-muted-foreground">
+              Browse the full list of peer-reviewed papers, workshop papers, and preprints.
+            </p>
+          </div>
+          <Link
+            to="/publications"
+            className="group inline-flex items-center gap-2 text-sm font-medium text-primary hover:underline"
           >
-            {o.l}
-          </button>
-        ))}
-      </div>
+            Browse publications
+            <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" />
+          </Link>
+        </div>
+      </section>
     </div>
   );
 }

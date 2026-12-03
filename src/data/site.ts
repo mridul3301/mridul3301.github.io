@@ -27,6 +27,33 @@ export const profile = {
 
   introIII: `Previously, I was a Research Fellow at <a href="https://www.manifoldrg.com/" target="_blank"><b>Manifold Research Group</b></a>, where I studied how well <b>Vision-Language-Action</b> and <b>generalist models</b> perform across robotic control, multi-agent coordination, and tool use. I've also worked with <a href="https://gabrielrecchia.com/" target="_blank"><b>Gabriel Recchia</b></a> at <a href="https://moduloresearch.com/" target="_blank"><b>Modulo Research</b></a> , investigating <b>confirmation bias in AI oversight</b> and <b>factual consistency in long-form generation</b>, and with <a href="https://ku.edu.np/contact-detail/bal-krishna-bal" target="_blank"> <b>Prof. Bal Krishna Bal</b></a> at <a href="http://ilprl.ku.edu.np/" target="_blank"><b>ILPRL</b></a> on Cross-lingual differences in model performance, <b>Natural Language Understanding Evaluation</b> benchmark and <b>pre-trained transformer</b> based models for Nepali language.
     `,
+  researchPhilosophy: [
+    `My research is driven by a simple question: what would it take for an AI system to understand the world well enough to act reliably in it? I believe part of the answer is to build agents that learn explicit, testable models of their environment — models that represent causal structure, quantify uncertainty, and can be revised when the world surprises them.`,
+    `This leads me to study world models at the intersection of causal inference, probabilistic reasoning, and decision-making. I am particularly interested in partially observable settings, where an agent must infer hidden state from limited observations, and in representations that are both expressive and tractable. Language models are useful priors, but I want them grounded in executable structure rather than treated as the model itself.`,
+    `I also care deeply about evaluation. A method is only as good as the benchmark that reveals its failure modes, so I try to build evaluations that stress generalization, compositionality, and robustness under distribution shift. Ultimately, I want to understand how models of the world can support cooperation: agents that represent other agents, respect human norms, and remain aligned as their capabilities grow.`,
+  ],
+  researchPrinciples: [
+    {
+      title: "Executable, testable models",
+      description:
+        "I prefer models that can be run, inspected, and falsified — not just fitted to a benchmark.",
+    },
+    {
+      title: "Evaluation as a contribution",
+      description:
+        "I build benchmarks that expose failure modes in generalization, reasoning, and oversight.",
+    },
+    {
+      title: "Structure plus flexibility",
+      description:
+        "I combine the structure of causal and probabilistic models with the flexibility of language models.",
+    },
+    {
+      title: "Cooperation by design",
+      description:
+        "I want agents that model other agents and remain aligned with human goals and norms.",
+    },
+  ],
   interestGroups: [
     {
       title: "Causal & Probabilistic World Models",

@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import {
   ChevronDown,
   FileText,
@@ -16,6 +16,7 @@ import {
 } from "lucide-react";
 
 import { type Publication } from "@/data/site";
+import { cleanBibtex } from "@/lib/bibtex";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -42,7 +43,10 @@ const typeStyles: Record<string, string> = {
 export function PublicationCard({ pub }: { pub: Publication }) {
   const [open, setOpen] = useState(false);
   const [copied, setCopied] = useState(false);
-  const bibtex = pub.citation ?? "Citation not available.";
+  const bibtex = useMemo(
+    () => (pub.citation ? cleanBibtex(pub.citation) : "Citation not available."),
+    [pub.citation],
+  );
 
   const renderAuthors = (authors: string) => {
     const parts = authors.split(/(Mridul Sharma[^a-zA-Z,]*)/);
@@ -155,7 +159,9 @@ export function PublicationCard({ pub }: { pub: Publication }) {
           <DialogContent className="max-w-2xl">
             <DialogHeader>
               <DialogTitle>BibTeX citation</DialogTitle>
-              <DialogDescription>Copy this citation for the paper.</DialogDescription>
+              <DialogDescription>
+                Copy-ready BibTeX, cleaned for LaTeX and Overleaf.
+              </DialogDescription>
             </DialogHeader>
 
             <div className="rounded-xl border border-border bg-muted p-4 overflow-x-auto">

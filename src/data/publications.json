@@ -50,7 +50,7 @@
       "code": "https://github.com/ManifoldRG/MultiNet",
       "video": ""
     },
-    "citation": "@InProceedings{Guruprasad_2026_CVPR,\n     author    = {Guruprasad, Pranav and Chowdhury, Sudipta and Sikka, Harsh and Sharma, Mridul and Lu, Hong and Rivera, Sean and Ren, Hangliang and Khurana, Aryan and Wang, Yangyue},\n     title     = {Do Multimodal Foundation Models Truly Generalize? Exposing Failure Modes Across Perception, Reasoning, and Action},\n     booktitle = {Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR) Workshops},\n     month     = {June},\n     year      = {2026},\n     pages     = {7386-7396}\n }}"
+    "citation": "@InProceedings{Guruprasad_2026_CVPR,\n     author    = {Guruprasad, Pranav and Chowdhury, Sudipta and Sikka, Harsh and Sharma, Mridul and Lu, Hong and Rivera, Sean and Ren, Hangliang and Khurana, Aryan and Wang, Yangyue},\n     title     = {Do Multimodal Foundation Models Truly Generalize? Exposing Failure Modes Across Perception, Reasoning, and Action},\n     booktitle = {Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR) Workshops},\n     month     = {June},\n     year      = {2026},\n     pages     = {7386-7396}\n }"
   },
   {
     "title": "Confirmation bias: A challenge for scalable oversight",
