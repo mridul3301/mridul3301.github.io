@@ -9,7 +9,7 @@ export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
       {
-        title: "Mridul Sharma — AI Researcher | World Models, Causal & Probabilistic Reasoning",
+        title: "Mridul Sharma",
       },
       {
         name: "description",

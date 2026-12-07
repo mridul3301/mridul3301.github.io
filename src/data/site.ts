@@ -28,10 +28,40 @@ export const profile = {
   introIII: `Previously, I was a Research Fellow at <a href="https://www.manifoldrg.com/" target="_blank"><b>Manifold Research Group</b></a>, where I studied how well <b>Vision-Language-Action</b> and <b>generalist models</b> perform across robotic control, multi-agent coordination, and tool use. I've also worked with <a href="https://gabrielrecchia.com/" target="_blank"><b>Gabriel Recchia</b></a> at <a href="https://moduloresearch.com/" target="_blank"><b>Modulo Research</b></a> , investigating <b>confirmation bias in AI oversight</b> and <b>factual consistency in long-form generation</b>, and with <a href="https://ku.edu.np/contact-detail/bal-krishna-bal" target="_blank"> <b>Prof. Bal Krishna Bal</b></a> at <a href="http://ilprl.ku.edu.np/" target="_blank"><b>ILPRL</b></a> on Cross-lingual differences in model performance, <b>Natural Language Understanding Evaluation</b> benchmark and <b>pre-trained transformer</b> based models for Nepali language.
     `,
   researchPhilosophy: [
-    `My research is driven by a simple question: what would it take for an AI system to understand the world well enough to act reliably in it? I believe part of the answer is to build agents that learn explicit, testable models of their environment — models that represent causal structure, quantify uncertainty, and can be revised when the world surprises them.`,
-    `This leads me to study world models at the intersection of causal inference, probabilistic reasoning, and decision-making. I am particularly interested in partially observable settings, where an agent must infer hidden state from limited observations, and in representations that are both expressive and tractable. Language models are useful priors, but I want them grounded in executable structure rather than treated as the model itself.`,
-    `I also care deeply about evaluation. A method is only as good as the benchmark that reveals its failure modes, so I try to build evaluations that stress generalization, compositionality, and robustness under distribution shift. Ultimately, I want to understand how models of the world can support cooperation: agents that represent other agents, respect human norms, and remain aligned as their capabilities grow.`,
-  ],
+
+    `What does it mean to understand something?`,
+    `We usually judge intelligence by performance. Can a system solve the task? Does it give the right answer? 
+    Does it complete the goal? But performance only shows what a system did, not why. Does it know why something happens? 
+    Can it make sense of a situation it has never seen? And when its expectations turn out to be wrong, can it figure out 
+    why and revise them? These are the directions I like the most.`,
+    `Everything we know comes from incomplete observations and limited experience. 
+    We form ideas about how the world works, use them to interpret new situations, and change them when they stop holding up. 
+    Understanding is never fully complete. 
+    An explanation that works in one setting can fail in another, and something we've overlooked can always overturn what we thought we knew.`,
+    `Experience matters here too. 
+    We can only learn so much by watching from a distance. \
+    To understand how something works, we often have to poke at it, try things, and see what happens, and a failed attempt can teach more than a successful one. 
+    I believe AI systems should be developed with this principle. 
+    Actions aren't only a way to reach a goal; they're also how an agent learns. 
+    Sometimes an agent has to explore because it doesn't yet know enough to decide well, or because it needs an experience that separates 
+    two competing explanations. How learning, exploration, understanding, and decision-making fit together is something I like to study.`,
+    `Intelligence doesn't exist in isolation, either. 
+    Much of the world is shaped by other people and other agents, each with their own goals, knowledge, and ways of deciding. 
+    They're hard to predict, and our actions change what they do next. That adds another layer to learning and decision-making, 
+    and it raises questions about cooperation, communication, and collaboration. 
+    As AI systems take on bigger roles in shared environments, they will need to model people and their intentions well.
+    That leads to a harder question: how do we measure these qualities? 
+    Before we can measure understanding, cooperation or communication, we have to define what they actually are, 
+    and what it means for an agent to have them. Only then can we tell which agents possess them, and to what degree.`,
+    `Science itself is a big source of inspiration for me. We observe, explain, test, run into evidence that doesn't fit, and work out what we got wrong. 
+    It's rarely a straight line, and progress often comes from questioning assumptions that once seemed obvious. I'd like to study and develop similar 
+    learning approaches in machines: systems that build an understanding of their surroundings, put it to use, and improve it through experience. 
+    It's also exciting that studying this computationally might teach us something about learning and intelligence more broadly.`,
+    `My long-term goal is to understand how systems develop useful knowledge about the world and how that knowledge shapes what they do. 
+    I want to explore how agents can learn from limited experience, make sense of unfamiliar situations, and adapt when their current 
+    understanding falls short, and how all of this extends to environments with other agents, especially people. I don't see these as separate problems. 
+    They're pieces of one much larger question about intelligence, and the best part is I have no idea how I'm going to do it.`,    
+     ],
   researchPrinciples: [
     {
       title: "Executable, testable models",
@@ -56,28 +86,23 @@ export const profile = {
   ],
   interestGroups: [
     {
-      title: "Causal & Probabilistic World Models",
+      title: "World Models and Learning",
       description:
         "Learning executable models of how the world works from limited interaction, with causal structure and calibrated uncertainty.",
-      topics: ["Causal Inference", "World Models", "POMDPs", "Active Inference"],
+      topics: ["Reinforcement Learning", "World Models", "Active Inference"],
     },
-    {
-      title: "Tractable Probabilistic Reasoning",
-      description:
-        "Representations and inference algorithms that make probabilistic reasoning exact, efficient, and composable.",
-      topics: ["Probabilistic Circuits", "Bayesian Inference", "Probabilistic Programming"],
-    },
-    {
-      title: "Cooperative & Multi-Agent Intelligence",
-      description:
-        "Agents that model other agents, coordinate, and remain aligned with human goals and norms.",
-      topics: ["Multi-Agent Systems", "AI Alignment", "AI Safety"],
-    },
+
     {
       title: "Reasoning, Planning & Discovery",
       description:
         "Using language models and program structure to plan, induce models, and evaluate generalization.",
-      topics: ["Planning", "Program Synthesis", "LLM Priors", "Evaluation"],
+      topics: ["Causality", "Probabilities", "Large Language Models"],
+    },
+        {
+      title: "Cooperation and Multi-Agent Intelligence",
+      description:
+        "Agents that model other agents, coordinate, and remain aligned with human goals and norms.",
+      topics: ["Multi-Agent Systems", "AI Safety and Alignment"],
     },
   ],
   links: {
